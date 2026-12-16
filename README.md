@@ -98,18 +98,16 @@ python scripts/run_radar.py --mock --update-readme
 uvicorn app.main:app --reload
 ```
 
-### 低成本 LLM API 与邮件日报配置
+### GitHub Actions 零第三方 API 部署与邮件日报配置
 
-在 `.env`（或 GitHub Repository Secrets）中配置：
+在 GitHub Actions（`.github/workflows/radar.yml`）中默认启用 **GitHub Models 免费模式 + 纯规则确定性兜底**：
+- 无需购买任何第三方大模型 API，直接复用 Actions 内置的 `GITHUB_TOKEN`（已声明 `models: read`）免费调用 `https://models.github.ai/inference`（Stage 1 `openai/gpt-4o-mini`，Stage 2 `openai/gpt-4o`）；
+- 若触发免费额度 `429` 限流，自动熔断并无缝切换至纯规则确定性抽取，不中断出报；
+- 如需彻底离线零模型运行，设置 `LLM_PROVIDER=deterministic` 即可。
+
+因此部署到 GitHub Actions 时，**只需在仓库 Settings → Secrets 中配置邮箱 SMTP** 即可每天自动收日报：
 
 ```env
-# 廉价 OpenAI-Compatible API（如 DeepSeek / 硅基流动 / 通义千问；留空则纯规则零成本运行）
-LLM_BASE_URL=https://api.deepseek.com/v1
-LLM_API_KEY=your_api_key
-LLM_FAST_MODEL=deepseek-chat
-LLM_STRONG_MODEL=deepseek-chat
-LLM_DAILY_BUDGET_USD=0.50
-
 # 邮件日报推送（QQ/163 邮箱使用 465 + SSL + 授权码；Gmail 使用 587 + TLS + App Password）
 SMTP_HOST=smtp.qq.com
 SMTP_PORT=465

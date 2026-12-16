@@ -198,17 +198,24 @@ def build_deterministic_item(
 
 
 class TwoStageLLMExtractor:
-    """Cost-capped two-stage OpenAI-compatible extractor with deterministic fallback."""
+    """Two-stage LLM extractor: GitHub Models (free via GITHUB_TOKEN) or OpenAI-compatible, with deterministic fallback."""
 
     def __init__(self, settings: Settings, store: RadarStateStore) -> None:
         self.settings = settings
         self.store = store
+        self._rate_limited = False
 
     @property
     def enabled(self) -> bool:
-        return bool(self.settings.llm_api_key)
+        return bool(self.settings.effective_llm_api_key) and not self._rate_limited
+
+    @property
+    def is_free_github_models(self) -> bool:
+        return self.settings.llm_provider.strip().lower() == "github_models" and not self.settings.llm_api_key
 
     def _within_budget(self, today: date) -> bool:
+        if self.is_free_github_models:
+            return True
         if self.settings.llm_daily_budget_usd <= 0:
             return False
         spent = self.store.get_daily_llm_cost(today)
@@ -225,12 +232,13 @@ class TwoStageLLMExtractor:
         input_cost_1m: float,
         output_cost_1m: float,
     ) -> dict[str, Any] | None:
-        if not self.enabled or not self._within_budget(today):
+        token = self.settings.effective_llm_api_key
+        if not token or self._rate_limited or not self._within_budget(today):
             return None
 
         url = f"{self.settings.llm_base_url.rstrip('/')}/chat/completions"
         headers = {
-            "Authorization": f"Bearer {self.settings.llm_api_key}",
+            "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
         }
         payload = {
@@ -245,12 +253,20 @@ class TwoStageLLMExtractor:
         try:
             with httpx.Client(timeout=self.settings.llm_timeout_seconds) as client:
                 resp = client.post(url, headers=headers, json=payload)
+                if resp.status_code == 429:
+                    logger.warning("LLM %s hit 429 rate limit; switching remaining items to deterministic fallback.", stage)
+                    self._rate_limited = True
+                    return None
                 resp.raise_for_status()
                 data = resp.json()
             usage = data.get("usage") or {}
             p_tok = int(usage.get("prompt_tokens") or 0)
             c_tok = int(usage.get("completion_tokens") or 0)
-            cost = (p_tok / 1_000_000.0) * input_cost_1m + (c_tok / 1_000_000.0) * output_cost_1m
+            cost = (
+                0.0
+                if self.is_free_github_models
+                else (p_tok / 1_000_000.0) * input_cost_1m + (c_tok / 1_000_000.0) * output_cost_1m
+            )
             self.store.record_llm_usage(today, model, stage, p_tok, c_tok, cost)
             content = data["choices"][0]["message"]["content"]
             return json.loads(content)

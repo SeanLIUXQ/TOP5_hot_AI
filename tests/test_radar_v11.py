@@ -358,3 +358,52 @@ def test_radar_fastapi_endpoints(tmp_path: Path, monkeypatch) -> None:
         assert r3.status_code == 200
         assert "<rss" in r3.text
     get_settings.cache_clear()
+
+
+def test_github_models_token_reuse_and_429_deterministic_fallback(tmp_path: Path) -> None:
+    from app.radar.llm import TwoStageLLMExtractor
+
+    # 1. github_models reuses GITHUB_TOKEN when LLM_API_KEY is unset
+    s_gh = Settings(
+        radar_db_path=tmp_path / "gh.db",
+        llm_provider="github_models",
+        github_token="ghs_builtin_actions_token",
+        llm_api_key=None,
+    )
+    assert s_gh.effective_llm_api_key == "ghs_builtin_actions_token"
+
+    # 2. deterministic mode disables LLM even when GITHUB_TOKEN is present
+    s_det = Settings(
+        radar_db_path=tmp_path / "det.db",
+        llm_provider="deterministic",
+        github_token="ghs_builtin_actions_token",
+        llm_api_key="sk-ignored",
+    )
+    assert s_det.effective_llm_api_key is None
+
+    # 3. 429 rate-limit triggers circuit breaker and falls back to deterministic extraction
+    store = RadarStateStore(tmp_path / "cb.db")
+    try:
+        extractor = TwoStageLLMExtractor(s_gh, store)
+        assert extractor.enabled and extractor.is_free_github_models
+
+        mock_resp = MagicMock()
+        mock_resp.status_code = 429
+        with patch("app.radar.llm.httpx.Client") as mock_client_cls:
+            mock_client_cls.return_value.__enter__.return_value.post.return_value = mock_resp
+            sig = RawSignal(
+                source="github_new",
+                source_label="GitHub 新建仓库",
+                title="ZeroKV-Test",
+                summary="NVMe KV cache engine",
+                raw_text="Achieves 42.5 tok/s on Llama-70B.",
+                repo_url="https://github.com/example/zerokv-test",
+                has_code=True,
+            )
+            cluster = align_raw_signals([sig])[0]
+            # Stage 1 gets 429 -> returns True (does not drop) and trips circuit breaker
+            assert extractor.stage1_screen(cluster, sig.raw_text, date(2026, 12, 16)) is True
+            assert not extractor.enabled
+    finally:
+        store.close()
+

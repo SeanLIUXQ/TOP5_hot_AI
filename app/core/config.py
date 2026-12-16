@@ -41,11 +41,12 @@ class Settings(BaseSettings):
     radar_stage2_daily_cap: int = Field(default=15, ge=1, le=50)
     radar_upgrade_delta: float = Field(default=10.0, ge=1.0, le=50.0)
 
-    # OpenAI-Compatible LLM settings (defaults tuned for low-cost APIs such as DeepSeek / Qwen / SiliconFlow)
-    llm_base_url: str = "https://api.deepseek.com/v1"
+    # LLM settings: defaults to free GitHub Models (reuses Actions GITHUB_TOKEN) + deterministic fallback
+    llm_provider: str = "github_models"  # "github_models" | "openai_compatible" | "deterministic"
+    llm_base_url: str = "https://models.github.ai/inference"
     llm_api_key: str | None = None
-    llm_fast_model: str = "deepseek-chat"
-    llm_strong_model: str = "deepseek-chat"
+    llm_fast_model: str = "openai/gpt-4o-mini"
+    llm_strong_model: str = "openai/gpt-4o"
     llm_daily_budget_usd: float = Field(default=0.50, ge=0.0, le=50.0)
     llm_fast_input_cost_per_1m: float = Field(default=0.14, ge=0.0)
     llm_fast_output_cost_per_1m: float = Field(default=0.28, ge=0.0)
@@ -74,6 +75,18 @@ class Settings(BaseSettings):
     @property
     def is_sqlite(self) -> bool:
         return self.database_url.startswith("sqlite")
+
+    @property
+    def effective_llm_api_key(self) -> str | None:
+        """Resolve LLM bearer token: explicit LLM_API_KEY, or Actions GITHUB_TOKEN for github_models."""
+        provider = self.llm_provider.strip().lower()
+        if provider == "deterministic":
+            return None
+        if self.llm_api_key:
+            return self.llm_api_key
+        if provider == "github_models" and self.github_token:
+            return self.github_token
+        return None
 
     @property
     def sqlite_path(self) -> Path | None:

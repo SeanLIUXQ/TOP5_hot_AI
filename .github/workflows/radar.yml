@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  models: read
 
 jobs:
   radar:
@@ -36,11 +37,13 @@ jobs:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          # Free GitHub Models via built-in GITHUB_TOKEN by default; falls back to deterministic rules on 429
+          LLM_PROVIDER: ${{ secrets.LLM_PROVIDER || 'github_models' }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'https://models.github.ai/inference' }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_FAST_MODEL: ${{ secrets.LLM_FAST_MODEL }}
-          LLM_STRONG_MODEL: ${{ secrets.LLM_STRONG_MODEL }}
-          LLM_DAILY_BUDGET_USD: ${{ secrets.LLM_DAILY_BUDGET_USD }}
+          LLM_FAST_MODEL: ${{ secrets.LLM_FAST_MODEL || 'openai/gpt-4o-mini' }}
+          LLM_STRONG_MODEL: ${{ secrets.LLM_STRONG_MODEL || 'openai/gpt-4o' }}
+          LLM_DAILY_BUDGET_USD: ${{ secrets.LLM_DAILY_BUDGET_USD || '0.50' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
