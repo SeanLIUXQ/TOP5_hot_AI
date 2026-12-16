@@ -3,9 +3,39 @@
 专注底层推理系统、算子编译栈与硬件适配的 **AI Infra 早期技术情报雷达**（AI Infra Early-Signal Intelligence Radar）。在推理架构与算子黑马破圈前完成早期捕获，坚持 **「宁缺毋滥」** 与 **「双层漏斗（每日增量快报 + 近 7 日三大板块滚动 TOP 5）」** 机制。
 
 <!-- RADAR:TOP5:START -->
-## 近 7 日三大板块滚动 TOP 5
+## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-16）
 
-> 正在由 GitHub Actions（`Daily AI Infra Radar`）拉取实时多源信号并自动更新，每日 09:00（Asia/Shanghai）滚动刷新。
+> 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
+
+### 板块一：KV Cache 相关技术与 MoE 专家调度优化
+
+#### #1 [sglang] [Feat] [AMD] Inkling2: opt-in static expert placement on ROCm
+
+> **[[sglang] [Feat] [AMD] Inkling2: opt-in static expert placement on ROCm](https://github.com/sgl-project/sglang)** | 潜力分：**75.0** | 状态：`开源原型` | 协议：`Apache-2.0`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / MoE 专家调度优化  
+> * **适配硬件**：`通用 CUDA / 多后端` `Apple Silicon / MLX` `AMD Strix Halo / ROCm` `昇腾 Ascend` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：## Summary
+
+Wire SGLang's static expert placement (`--init-expert-location`) into Inkling2's ROCm expert path, including replicas. Expert weights are loaded into static physical slots; routing and top-k tie-breaking stay in logical-ID order  
+> * **实测指标**（`未披露 / 待实测` 对比 `0.97 baseline. -` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
+> * **早期信号**：sgl-project/sglang PR / 系统软件团队 (sgl-project)（7日增速：+80 (当前 39892 Stars / 11612 Forks, Fork 率 29.1%)）；关联 [上游 RFC/PR](https://github.com/sgl-project/sglang/pull/54504)。
+
+### 板块二：开源推理框架与底层算子栈
+
+#### #1 [vllm] [Perf][Qwen4Exp] Enable the FP8 decode kernel on Hopper with a tuned launch table
+
+> **[[vllm] [Perf][Qwen4Exp] Enable the FP8 decode kernel on Hopper with a tuned launch table](https://github.com/vllm-project/vllm)** | 潜力分：**66.0** | 状态：`开源原型` | 协议：`Apache-2.0`  
+> * **所属板块**：开源推理框架与底层算子栈 / 存储相关推理框架  
+> * **适配硬件**：`通用 CUDA / 多后端` `AMD Strix Halo / ROCm` `昇腾 Ascend` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：## Motivation
+
+On Hopper (H20, H100, H200), FP8 QSA batches with logical indices take the split-K path in `qsa.py`. The FP8 decode kernel in `qsa_fp8.py` is faster, but `use_fp8_decode_kernel` only enables it on the SM100 family. The kernel  
+> * **实测指标**（`未披露 / 待实测` 对比 `未披露 / 待实测` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
+> * **早期信号**：vllm-project/vllm PR / vllm-project/vllm RFC / 系统软件团队 (vllm-project)（7日增速：+80 (当前 98923 Stars / 26296 Forks, Fork 率 26.6%)）；关联 [上游 RFC/PR](https://github.com/vllm-project/vllm/pull/70019)。
+
+### 板块三：模型加速方法
+
+_近 7 日该板块暂无达到阈值的早期信号。_
 <!-- RADAR:TOP5:END -->
 
 ---

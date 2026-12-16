@@ -1,0 +1,153 @@
+{
+  "edition_date": "2026-12-16",
+  "generated_at": "2026-12-16T06:59:55Z",
+  "is_quiet_day": false,
+  "items": [
+    {
+      "id": "radar-20261216-001",
+      "project_name": "[sglang] [Feat] [AMD] Inkling2: opt-in static expert placement on ROCm",
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "license": "Apache-2.0",
+      "urls": {
+        "repo": "https://github.com/sgl-project/sglang",
+        "paper": null,
+        "pr_or_rfc": "https://github.com/sgl-project/sglang/pull/54504",
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块一：KV Cache 相关技术与 MoE 专家调度优化",
+        "secondary": "MoE 专家调度优化"
+      },
+      "target_hardware": [
+        "通用 CUDA / 多后端",
+        "Apple Silicon / MLX",
+        "AMD Strix Halo / ROCm",
+        "昇腾 Ascend"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "## Summary\n\nWire SGLang's static expert placement (`--init-expert-location`) into Inkling2's ROCm expert path, including replicas. Expert weights are loaded into static physical slots; routing and top-k tie-breaking stay in logical-ID order",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "未披露 / 待实测",
+        "baseline": "0.97 baseline. -",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "sgl-project/sglang PR",
+          "系统软件团队 (sgl-project)"
+        ],
+        "signal_score": 75.0,
+        "star_velocity_7d": "+80 (当前 39892 Stars / 11612 Forks, Fork 率 29.1%)",
+        "captured_at": "2026-12-16T06:59:55Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20261216-002",
+      "project_name": "[vllm] [Perf][Qwen4Exp] Enable the FP8 decode kernel on Hopper with a tuned launch table",
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "license": "Apache-2.0",
+      "urls": {
+        "repo": "https://github.com/vllm-project/vllm",
+        "paper": null,
+        "pr_or_rfc": "https://github.com/vllm-project/vllm/pull/70019",
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块二：开源推理框架与底层算子栈",
+        "secondary": "存储相关推理框架"
+      },
+      "target_hardware": [
+        "通用 CUDA / 多后端",
+        "AMD Strix Halo / ROCm",
+        "昇腾 Ascend"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "## Motivation\n\nOn Hopper (H20, H100, H200), FP8 QSA batches with logical indices take the split-K path in `qsa.py`. The FP8 decode kernel in `qsa_fp8.py` is faster, but `use_fp8_decode_kernel` only enables it on the SM100 family. The kernel",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "未披露 / 待实测",
+        "baseline": "未披露 / 待实测",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "vllm-project/vllm PR",
+          "vllm-project/vllm RFC",
+          "系统软件团队 (vllm-project)"
+        ],
+        "signal_score": 66.0,
+        "star_velocity_7d": "+80 (当前 98923 Stars / 26296 Forks, Fork 率 26.6%)",
+        "captured_at": "2026-12-16T06:59:55Z",
+        "update_reason": "首次入库"
+      }
+    }
+  ],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "https://github.com/ggml-org/llama.cpp",
+      "project_name": "[llama.cpp] split_groups in moe cache with alloc_probe_limit (Vulkan backend)",
+      "signal_score": 56.0,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "ggml-org/llama.cpp PR",
+        "系统软件团队 (ggml-org)"
+      ],
+      "primary_url": "https://github.com/ggml-org/llama.cpp",
+      "summary": "## Overview\n\n<!-- Describe what this PR does and why. Be concise but complete -->\n\n## Additional information\n\nContinuation of https://github.com/ggml-org/llama.cpp/pull/33296 and alternative to https:",
+      "reason": "得分 56.0 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "https://github.com/pytorch/ao",
+      "project_name": "[ao] add variant of `triton_to_mxfp8_32x32_swizzle_dim0_qdata_dim01_scale` with caller-owned storage",
+      "signal_score": 52.1,
+      "lifecycle_stage": "上游提案 (RFC/PR)",
+      "sources": [
+        "pytorch/ao PR",
+        "pytorch/ao RFC"
+      ],
+      "primary_url": "https://github.com/pytorch/ao",
+      "summary": "Adds an in-place `@triton_op` variant `torchao::triton_to_mxfp8_32x32_swizzle_dim0_qdata_dim01_scale_out` (`triton_to_mxfp8_32x32_swizzle_dim0_qdata_dim01_scale_out`) in `torchao/prototype/mx_formats/",
+      "reason": "得分 52.1 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.24005",
+      "project_name": "CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.24005",
+      "summary": "On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwidth, computation, and power. Coarse-grained subnetwork selection and d",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.23940",
+      "project_name": "Neighbors Share Challengers: Group Screening and Rent-or-Buy Anchors for Relayed Sparse Attention Routing",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.CL"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.23940",
+      "summary": "Chunk-level sparse attention can relay each query block's route from the previous layer and block, score a few candidates exactly, and screen the other chunks with sign sketches for challengers that c",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (37)",
+    "huggingface": "ok (23)",
+    "github_signals": "ok (15)",
+    "community": "ok (2)",
+    "vendors": "ok (56)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 100
+}
