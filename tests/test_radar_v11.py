@@ -407,3 +407,16 @@ def test_github_models_token_reuse_and_429_deterministic_fallback(tmp_path: Path
     finally:
         store.close()
 
+
+def test_settings_ignores_empty_github_action_secret_strings(monkeypatch) -> None:
+    monkeypatch.setenv("SMTP_PORT", "")
+    monkeypatch.setenv("SMTP_USE_TLS", "")
+    monkeypatch.setenv("SMTP_USE_SSL", "")
+    monkeypatch.setenv("LLM_DAILY_BUDGET_USD", "")
+    s = Settings()
+    assert s.smtp_port == 587
+    assert s.smtp_use_tls is True
+    assert s.smtp_use_ssl is False
+    assert s.llm_daily_budget_usd == 0.50
+
+

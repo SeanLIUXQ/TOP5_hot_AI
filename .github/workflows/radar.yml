@@ -51,11 +51,11 @@ jobs:
           LLM_STRONG_MODEL: ${{ secrets.LLM_STRONG_MODEL || 'openai/gpt-4o' }}
           LLM_DAILY_BUDGET_USD: ${{ secrets.LLM_DAILY_BUDGET_USD || '0.50' }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '587' }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          SMTP_USE_TLS: ${{ secrets.SMTP_USE_TLS }}
-          SMTP_USE_SSL: ${{ secrets.SMTP_USE_SSL }}
+          SMTP_USE_TLS: ${{ secrets.SMTP_USE_TLS || 'true' }}
+          SMTP_USE_SSL: ${{ secrets.SMTP_USE_SSL || 'false' }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
@@ -87,5 +87,6 @@ jobs:
           git add README.md archives public-data/rss data/radar_state.db
           if ! git diff --cached --quiet; then
             git commit -m "chore(radar): publish daily AI Infra early-signal digest"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
