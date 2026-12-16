@@ -1,0 +1,19 @@
+name: 误报项目纠偏 (False Positive)
+description: 将套壳、营销或非 AI Infra 误报项目写入永久黑名单并触发榜单重渲染
+title: "[false-positive] "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 误报项目链接或 Entity Key
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 误报原因
+      placeholder: 例如：纯前端套壳 / Vendoring 拷贝源码 / 营销刷榜
+    validations:
+      required: true

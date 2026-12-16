@@ -1,0 +1,247 @@
+{
+  "edition_date": "2026-12-16",
+  "generated_at": "2026-12-16T04:28:46Z",
+  "is_quiet_day": false,
+  "items": [
+    {
+      "id": "radar-20261216-001",
+      "project_name": "ZeroKV-NVMe-Engine",
+      "lifecycle_stage": "社区已复现 (Community-Verified)",
+      "license": "Apache-2.0",
+      "urls": {
+        "repo": "https://github.com/example/zerokv-nvme",
+        "paper": "https://arxiv.org/abs/2612.01234",
+        "pr_or_rfc": null,
+        "discussion": "https://www.reddit.com/r/LocalLLaMA/comments/zerokv_repro"
+      },
+      "category": {
+        "primary": "板块二：开源推理框架与底层算子栈",
+        "secondary": "存储相关推理框架"
+      },
+      "target_hardware": [
+        "NVIDIA GB10",
+        "消费级独显 (RTX 4090/5090)",
+        "NVMe SSD"
+      ],
+      "acceleration_tier": "甜点级",
+      "core_architecture": "GPUDirect Storage zero-copy KV Cache pooling and 4-bit group quantization on NVMe SSD.",
+      "metrics": {
+        "test_context": "Llama-3.3-70B (Batch=1, 128k Context, PCIe 5",
+        "throughput_latency": "42.5 tok/s；TTFT by 54% vs vLLM FP16 default CPU Swap",
+        "memory_footprint": "peak VRAM from 48.0GB",
+        "precision_delta": "WikiText-2 PPL +0.18 / KLD 0.012",
+        "baseline": "vLLM FP16 default CPU Swap",
+        "verification_tier": "社区独立实测 (3 名社区用户复现)"
+      },
+      "early_signal": {
+        "sources": [
+          "GitHub 新建仓库 (11 天)",
+          "r/LocalLLaMA 实测帖"
+        ],
+        "signal_score": 93.0,
+        "star_velocity_7d": "+142 (当前 189 Stars / 34 Forks, Fork 率 18.0%)",
+        "captured_at": "2026-12-16T04:28:46Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20261216-002",
+      "project_name": "HotMoE-Prefetch",
+      "lifecycle_stage": "社区已复现 (Community-Verified)",
+      "license": "MIT",
+      "urls": {
+        "repo": "https://github.com/example/hotmoe-prefetch",
+        "paper": "https://arxiv.org/abs/2612.04511",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块一：KV Cache 相关技术与 MoE 专家调度优化",
+        "secondary": "PD 分离"
+      },
+      "target_hardware": [
+        "NVIDIA GB10",
+        "通用 CUDA"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "Predictive hot/cold MoE expert prefetching and RDMA PD disaggregation for single-node & workstation GPUs.",
+      "metrics": {
+        "test_context": "DeepSeek-V3 671B (Batch=4, 32k context) on 2x NVIDIA GB10 workstation achieves 31",
+        "throughput_latency": "31.8 tok/s；TPOT vs llama",
+        "memory_footprint": "peak VRAM from 96GB to 38GB",
+        "precision_delta": "lossless",
+        "baseline": "llama.cpp CPU offload baseline",
+        "verification_tier": "社区独立实测 (2 名社区用户复现)"
+      },
+      "early_signal": {
+        "sources": [
+          "GitHub 新建仓库 (9 天)"
+        ],
+        "signal_score": 93.0,
+        "star_velocity_7d": "+168 (当前 215 Stars / 41 Forks, Fork 率 19.1%)",
+        "captured_at": "2026-12-16T04:28:46Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20261216-003",
+      "project_name": "FlashSpec-KV: Hardware-Aware PD Disaggregation and Eagle-3 Draft Co-Scheduling",
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "license": "仅论文无代码",
+      "urls": {
+        "repo": null,
+        "paper": "https://arxiv.org/abs/2612.09981",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块一：KV Cache 相关技术与 MoE 专家调度优化",
+        "secondary": "PD 分离"
+      },
+      "target_hardware": [
+        "NVIDIA GB10"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "Paper-only pre-print detailing co-scheduled KV Cache compression and Eagle-3 speculative decoding on GB10.",
+      "metrics": {
+        "test_context": "Llama-3.1-70B (Batch=16, 64k context, NVIDIA GB10) report 89",
+        "throughput_latency": "89.2 tok/s",
+        "memory_footprint": "peak VRAM reduced from 72GB to 31GB",
+        "precision_delta": "KLD 0.000",
+        "baseline": "vLLM FP16 baseline",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "arXiv cs.AR"
+        ],
+        "signal_score": 86.2,
+        "star_velocity_7d": "未披露 / 待实测",
+        "captured_at": "2026-12-16T04:28:46Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20261216-004",
+      "project_name": "BitStream-ANS-Kernel",
+      "lifecycle_stage": "社区已复现 (Community-Verified)",
+      "license": "Apache-2.0",
+      "urls": {
+        "repo": "https://github.com/example/bitstream-ans-kernel",
+        "paper": null,
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块三：模型加速方法",
+        "secondary": "无损加速与压缩"
+      },
+      "target_hardware": [
+        "消费级独显 (RTX 4090/5090)",
+        "通用 CUDA"
+      ],
+      "acceleration_tier": "无损",
+      "core_architecture": "Mathematically lossless ANS entropy weight compression with fused Tensor Core decompression kernel.",
+      "metrics": {
+        "test_context": "Qwen2.5-72B BF16 (Batch=1, 8k context, RTX 5090) achieves 58",
+        "throughput_latency": "58.4 tok/s；41.0 tok/s",
+        "memory_footprint": "memory footprint from 144GB to 98.5GB",
+        "precision_delta": "lossless / PPL delta and 0.000 / bit-exact lossless",
+        "baseline": "41.0 tok/s vLLM BF16 baseline",
+        "verification_tier": "社区独立实测 (2 名社区用户复现)"
+      },
+      "early_signal": {
+        "sources": [
+          "GitHub 新建仓库 (6 天)"
+        ],
+        "signal_score": 86.0,
+        "star_velocity_7d": "+112 (当前 134 Stars / 26 Forks, Fork 率 19.4%)",
+        "captured_at": "2026-12-16T04:28:46Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20261216-005",
+      "project_name": "MLX-Trellis-EXL3",
+      "lifecycle_stage": "社区已复现 (Community-Verified)",
+      "license": "MIT",
+      "urls": {
+        "repo": "https://github.com/example/mlx-trellis-exl3",
+        "paper": null,
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块三：模型加速方法",
+        "secondary": "激进压缩级量化"
+      },
+      "target_hardware": [
+        "Apple Silicon / MLX"
+      ],
+      "acceleration_tier": "激进压缩",
+      "core_architecture": "STQ-Trellis & EXL3 2.5-bit Metal kernels for Apple Silicon UMA.",
+      "metrics": {
+        "test_context": "Llama-3.1-70B (Batch=1, 16k context, M4 Ultra 192GB UMA): 47",
+        "throughput_latency": "47.2 tok/s",
+        "memory_footprint": "memory footprint 24.8GB",
+        "precision_delta": "WikiText-2 PPL +0.29 / KLD 0.024",
+        "baseline": "41.2GB llama.cpp Q4_K_M baseline",
+        "verification_tier": "社区独立实测 (2 名社区用户复现)"
+      },
+      "early_signal": {
+        "sources": [
+          "GitHub 新建仓库 (13 天)"
+        ],
+        "signal_score": 86.0,
+        "star_velocity_7d": "+95 (当前 178 Stars / 31 Forks, Fork 率 17.4%)",
+        "captured_at": "2026-12-16T04:28:46Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20261216-006",
+      "project_name": "MooreThreads/musa-flash-mla",
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "license": "Apache-2.0",
+      "urls": {
+        "repo": "https://github.com/moorethreads/musa-flash-mla",
+        "paper": null,
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块三：模型加速方法",
+        "secondary": "甜点级量化"
+      },
+      "target_hardware": [
+        "摩尔线程 MUSA"
+      ],
+      "acceleration_tier": "甜点级",
+      "core_architecture": "Native MUSA FlashMLA & NVFP4/MXFP8 Grouped-GEMM kernels for MTT S4000.",
+      "metrics": {
+        "test_context": "DeepSeek-V3 MLA (Batch=8, 32k context): 64",
+        "throughput_latency": "64.0 tok/s；39.2 tok/s",
+        "memory_footprint": "VRAM reduced by 38%",
+        "precision_delta": "WikiText-2 PPL +0.03 / KLD 0.004",
+        "baseline": "39.2 tok/s baseline",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "芯片半导体原厂 (MooreThreads)"
+        ],
+        "signal_score": 82.5,
+        "star_velocity_7d": "+64 (当前 92 Stars / 19 Forks, Fork 率 20.7%)",
+        "captured_at": "2026-12-16T04:28:46Z",
+        "update_reason": "首次入库"
+      }
+    }
+  ],
+  "upgraded_ids": [],
+  "watchlist": [],
+  "source_status": {
+    "mock": "ok (9)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 2
+}

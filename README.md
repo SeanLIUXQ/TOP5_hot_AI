@@ -1,228 +1,141 @@
-# TOP5 Hot AI Project
+# TOP5_hot_AI — AI Infra 早期技术嗅探雷达 (v1.1)
 
-[English](#english) | [中文](#中文)
+专注底层推理系统、算子编译栈与硬件适配的 **AI Infra 早期技术情报雷达**（AI Infra Early-Signal Intelligence Radar）。在推理架构与算子黑马破圈前完成早期捕获，坚持 **「宁缺毋滥」** 与 **「双层漏斗（每日增量快报 + 近 7 日三大板块滚动 TOP 5）」** 机制。
 
-## English
+<!-- RADAR:TOP5:START -->
+## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-16）
 
-TOP5 Hot AI Project tracks and summarizes the weekly TOP10 trending open-source AI projects on GitHub. Each day it publishes a dated TOP10 snapshot and a dedicated AI Infra digest. It includes GitHub data collection, objective scoring, a bilingual web UI, JSON APIs, static-site export, and GitHub Pages deployment.
+> 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
 
-Live site:
+### 板块一：KV Cache 相关技术与 MoE 专家调度优化
 
-- English: `https://seanliuxq.github.io/TOP5_hot_AI/`
-- 中文: `https://seanliuxq.github.io/TOP5_hot_AI/zh/`
+#### #1 HotMoE-Prefetch
 
-### Features
+> **[HotMoE-Prefetch](https://github.com/example/hotmoe-prefetch)** | 潜力分：**93.0** | 状态：`社区已复现` | 协议：`MIT`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / PD 分离  
+> * **适配硬件**：`NVIDIA GB10` `通用 CUDA` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：Predictive hot/cold MoE expert prefetching and RDMA PD disaggregation for single-node & workstation GPUs.  
+> * **实测指标**（`DeepSeek-V3 671B (Batch=4, 32k context) on 2x NVIDIA GB10 workstation achieves 31` 对比 `llama.cpp CPU offload baseline` | **可信度：社区独立实测 (2 名社区用户复现)**）：吞吐/延迟 `31.8 tok/s；TPOT vs llama`，显存/内存 `peak VRAM from 96GB to 38GB`；精度变化 `lossless`。  
+> * **早期信号**：GitHub 新建仓库 (9 天)（7日增速：+168 (当前 215 Stars / 41 Forks, Fork 率 19.1%)）；关联 [arXiv 论文](https://arxiv.org/abs/2612.04511)。
 
-- Daily editions of the weekly TOP10 and [AI Infra](https://seanliuxq.github.io/TOP5_hot_AI/infra/).
-- AI Infra searches GitHub for inference infrastructure created in the past 30 days or pushed in the past 14 days. It prioritizes edge runtimes, SSD/MoE offload, quantization and accelerators, and includes inference serving. Strata, inferssd and colibri are watched by stable GitHub ID. All qualifying results from the bounded searches appear in the digest. The release shortlist includes the watchlist and checks up to 15 repositories.
-- Real GitHub API collection with built-in mock data fallback.
-- Repository snapshots, weekly rankings, and collection run logs.
-- Pages for latest ranking, history, repository details, comparison, methodology, and runs.
-- English and Chinese UI, with English as the default.
-- `/api/v1` JSON API.
-- Markdown, JSON, and CSV weekly exports.
-- Static build for GitHub Pages.
+#### #2 FlashSpec-KV: Hardware-Aware PD Disaggregation and Eagle-3 Draft Co-Scheduling
 
-### Local Setup
+> **[FlashSpec-KV: Hardware-Aware PD Disaggregation and Eagle-3 Draft Co-Scheduling](https://arxiv.org/abs/2612.09981)** | 潜力分：**86.2** | 状态：`论文早期` | 协议：`仅论文无代码`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / PD 分离  
+> * **适配硬件**：`NVIDIA GB10` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：Paper-only pre-print detailing co-scheduled KV Cache compression and Eagle-3 speculative decoding on GB10.  
+> * **实测指标**（`Llama-3.1-70B (Batch=16, 64k context, NVIDIA GB10) report 89` 对比 `vLLM FP16 baseline` | **可信度：论文/作者自报**）：吞吐/延迟 `89.2 tok/s`，显存/内存 `peak VRAM reduced from 72GB to 31GB`；精度变化 `KLD 0.000`。  
+> * **早期信号**：arXiv cs.AR（7日增速：未披露 / 待实测）。
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -e ".[dev]"
-copy .env.example .env
-python scripts/collect_weekly.py --mock
-uvicorn app.main:app --reload
-```
+### 板块二：开源推理框架与底层算子栈
 
-Open:
+#### #1 ZeroKV-NVMe-Engine
 
-- Web UI: `http://127.0.0.1:8000`
-- Chinese UI: `http://127.0.0.1:8000/zh/`
-- API docs: `http://127.0.0.1:8000/docs`
-- Health check: `http://127.0.0.1:8000/healthz`
+> **[ZeroKV-NVMe-Engine](https://github.com/example/zerokv-nvme)** | 潜力分：**93.0** | 状态：`社区已复现` | 协议：`Apache-2.0`  
+> * **所属板块**：开源推理框架与底层算子栈 / 存储相关推理框架  
+> * **适配硬件**：`NVIDIA GB10` `消费级独显 (RTX 4090/5090)` `NVMe SSD` | **加速分级**：`甜点级`  
+> * **核心原理**：GPUDirect Storage zero-copy KV Cache pooling and 4-bit group quantization on NVMe SSD.  
+> * **实测指标**（`Llama-3.3-70B (Batch=1, 128k Context, PCIe 5` 对比 `vLLM FP16 default CPU Swap` | **可信度：社区独立实测 (3 名社区用户复现)**）：吞吐/延迟 `42.5 tok/s；TTFT by 54% vs vLLM FP16 default CPU Swap`，显存/内存 `peak VRAM from 48.0GB`；精度变化 `WikiText-2 PPL +0.18 / KLD 0.012`。  
+> * **早期信号**：GitHub 新建仓库 (11 天) / r/LocalLLaMA 实测帖（7日增速：+142 (当前 189 Stars / 34 Forks, Fork 率 18.0%)）；关联 [arXiv 论文](https://arxiv.org/abs/2612.01234) 与 [社区复现讨论](https://www.reddit.com/r/LocalLLaMA/comments/zerokv_repro)。
 
-### Use Real GitHub Data
+### 板块三：模型加速方法
 
-Set these values in `.env`:
+#### #1 BitStream-ANS-Kernel
 
-```env
-GITHUB_TOKEN=your_github_token
-USE_MOCK_WHEN_NO_TOKEN=false
-```
+> **[BitStream-ANS-Kernel](https://github.com/example/bitstream-ans-kernel)** | 潜力分：**86.0** | 状态：`社区已复现` | 协议：`Apache-2.0`  
+> * **所属板块**：模型加速方法 / 无损加速与压缩  
+> * **适配硬件**：`消费级独显 (RTX 4090/5090)` `通用 CUDA` | **加速分级**：`无损`  
+> * **核心原理**：Mathematically lossless ANS entropy weight compression with fused Tensor Core decompression kernel.  
+> * **实测指标**（`Qwen2.5-72B BF16 (Batch=1, 8k context, RTX 5090) achieves 58` 对比 `41.0 tok/s vLLM BF16 baseline` | **可信度：社区独立实测 (2 名社区用户复现)**）：吞吐/延迟 `58.4 tok/s；41.0 tok/s`，显存/内存 `memory footprint from 144GB to 98.5GB`；精度变化 `lossless / PPL delta and 0.000 / bit-exact lossless`。  
+> * **早期信号**：GitHub 新建仓库 (6 天)（7日增速：+112 (当前 134 Stars / 26 Forks, Fork 率 19.4%)）。
 
-Then run:
+#### #2 MLX-Trellis-EXL3
 
-```bash
-python scripts/collect_weekly.py --limit 120
-```
+> **[MLX-Trellis-EXL3](https://github.com/example/mlx-trellis-exl3)** | 潜力分：**86.0** | 状态：`社区已复现` | 协议：`MIT`  
+> * **所属板块**：模型加速方法 / 激进压缩级量化  
+> * **适配硬件**：`Apple Silicon / MLX` | **加速分级**：`激进压缩`  
+> * **核心原理**：STQ-Trellis & EXL3 2.5-bit Metal kernels for Apple Silicon UMA.  
+> * **实测指标**（`Llama-3.1-70B (Batch=1, 16k context, M4 Ultra 192GB UMA): 47` 对比 `41.2GB llama.cpp Q4_K_M baseline` | **可信度：社区独立实测 (2 名社区用户复现)**）：吞吐/延迟 `47.2 tok/s`，显存/内存 `memory footprint 24.8GB`；精度变化 `WikiText-2 PPL +0.29 / KLD 0.024`。  
+> * **早期信号**：GitHub 新建仓库 (13 天)（7日增速：+95 (当前 178 Stars / 31 Forks, Fork 率 17.4%)）。
 
-The token only needs access to public repository data. The first real collection has limited trend baseline; after two or more weekly runs, growth metrics become more representative.
+#### #3 MooreThreads/musa-flash-mla
 
-### Static Build And GitHub Pages
+> **[MooreThreads/musa-flash-mla](https://github.com/moorethreads/musa-flash-mla)** | 潜力分：**82.5** | 状态：`开源原型` | 协议：`Apache-2.0`  
+> * **所属板块**：模型加速方法 / 甜点级量化  
+> * **适配硬件**：`摩尔线程 MUSA` | **加速分级**：`甜点级`  
+> * **核心原理**：Native MUSA FlashMLA & NVFP4/MXFP8 Grouped-GEMM kernels for MTT S4000.  
+> * **实测指标**（`DeepSeek-V3 MLA (Batch=8, 32k context): 64` 对比 `39.2 tok/s baseline` | **可信度：论文/作者自报**）：吞吐/延迟 `64.0 tok/s；39.2 tok/s`，显存/内存 `VRAM reduced by 38%`；精度变化 `WikiText-2 PPL +0.03 / KLD 0.004`。  
+> * **早期信号**：芯片半导体原厂 (MooreThreads)（7日增速：+64 (当前 92 Stars / 19 Forks, Fork 率 20.7%)）。
+<!-- RADAR:TOP5:END -->
 
-Build the static site locally:
+---
 
-```bash
-python scripts/build_static_site.py --output site
-python -m http.server 8080 -d site
-```
+## 核心架构特性
 
-GitHub Actions collects and deploys at **01:17 UTC daily** and after changes to site code reach `main`. Queues can delay the start. The manual `mock` option creates a downloadable preview. For local development, `python scripts/build_static_site.py --mock` uses a disposable database and archive. Set `GITHUB_TOKEN` and use `--collect` to publish a live local edition.
+- **五维上游早期信源**（单信源故障隔离 + 指数退避重试）：arXiv（`cs.DC`/`cs.AR`/`cs.LG`/`cs.PF`/`cs.CL`）、HuggingFace Daily Papers & Kernel Orgs、GitHub 新建仓库（≤30 天）/ 预筛活跃 Fork / 主流引擎核心 RFC & PR、Reddit (`r/LocalLLaMA` 等) & Hacker News 实测帖、国内外芯片原厂（GitHub + Gitee）与核心系统团队。
+- **精细化静态降噪**：剥离 `third_party/`、`vendor/` 等第三方拷贝目录防绕过；内置 Python 底层算子 DSL 白名单（`@triton.jit`、`tilelang`、`mlx.core`、`torch.library.custom_op` 等）防误杀；剔除纯套壳 UI、Awesome 集合与僵尸 Fork。
+- **分模态早期潜力评分（满分 100）**：
+  - 代码可用态（入库阈值 ≥ 65）：`0.35 * S_velocity + 0.35 * S_tech + 0.30 * S_evidence - P_risk`
+  - 纯论文早期态（入库阈值 ≥ 72）：`0.55 * S_tech + 0.45 * S_evidence - P_risk`
+- **跨源实体对齐与里程碑升级状态机**：基于 SQLite 持久化记录实体最高成熟度（`Paper-Only -> RFC/PR -> Prototype -> Community-Verified`），跨阶段跃迁且分差 ≥ +10 自动触发 `[Signal Upgraded]` 重推。
+- **低成本两阶段 LLM 抽取 + 确定性防幻觉校验**：兼容任意 OpenAI-Compatible 廉价模型 API（DeepSeek / 硅基流动 / 通义千问 / Gemini），支持每日预算上限（默认 `$0.50/day`）、内容哈希缓存与无 Key 离线降级；确定性校验 `_evidence_quotes` 原文精确子串，无法溯源的数值自动降级为 `未披露 / 待实测`。
+- **多渠道自动分发**：自动更新 `README.md` 滚动 TOP 5、归档 `archives/YYYY-MM/YYYY-MM-DD.md`、生成全量与分板块 RSS (`public-data/rss/feed*.xml`)，支持 **SMTP 邮件日报推送** 以及飞书 / Telegram / Discord Webhook。
 
-Each new runner restores weekly checkpoints in `collection-state/` and legacy weekly exports in `public-data/` before scoring. Checkpoints retain candidate snapshots, ranks, run history and daily counters for seven-day growth. Dated TOP10s and Infra digests keep their observed metadata. A rerun refreshes only that day's edition and the rolling weekly export. Legacy weeks use their Monday labels and retain their original generation timestamps. The original TOP10 exports contain only published ranks and available metrics.
+---
 
-
-### API Examples
-
-```bash
-curl http://127.0.0.1:8000/api/v1/infra/latest
-curl http://127.0.0.1:8000/api/v1/editions
-curl http://127.0.0.1:8000/api/v1/rankings/latest
-curl http://127.0.0.1:8000/api/v1/rankings/weeks
-curl http://127.0.0.1:8000/api/v1/repos/vllm-project/vllm
-```
-
-| Data | FastAPI | GitHub Pages (relative to the site root) |
-| --- | --- | --- |
-| Latest TOP10 | `/api/v1/rankings/latest` | `data/rankings-latest.json` |
-| Available ranking editions | `/api/v1/editions` | `data/editions.json` |
-| Exact dated TOP10 | `/api/v1/editions/YYYY-MM-DD` | `data/editions/YYYY-MM-DD.json` |
-| Infra dates | `/api/v1/infra` | `data/infra-dates.json` |
-| Latest or dated Infra | `/api/v1/infra/latest` or `/api/v1/infra/YYYY-MM-DD` | `data/infra/latest.json` or `data/infra/YYYY-MM-DD.json` |
-| Weekly dates | `/api/v1/rankings/weeks` | `data/ranking-weeks.json` |
-
-### Scoring
-
-`hot_score` is a 100-point score:
-
-```text
-0.35 attention_score
-+ 0.25 activity_score
-+ 0.15 community_score
-+ 0.10 freshness_score
-+ 0.10 health_score
-+ 0.05 maturity_confidence
-```
-
-### Project Structure
-
-```text
-app/
-  api/        JSON API
-  core/       configuration, dates, and JSON helpers
-  db/         SQLAlchemy models and sessions
-  infra/      daily inference discovery and release coverage
-  github/     GitHub client, discovery, filtering, and collection
-  ranking/    scoring, ranking, and report generation
-  web/        Jinja2 pages and static assets
-scripts/      collection, backfill, and static build scripts
-tests/        unit tests
-```
-
-## 中文
-
-TOP5 Hot AI Project 每周追踪并汇总 GitHub 热门 AI 开源项目 TOP10。每天发布当日 TOP10 快照和独立的 AI Infra 推理简报。项目包含 GitHub 数据采集、客观评分模型、双语 Web 页面、JSON API、静态站点导出和 GitHub Pages 部署。
-
-在线地址：
-
-- English: `https://seanliuxq.github.io/TOP5_hot_AI/`
-- 中文: `https://seanliuxq.github.io/TOP5_hot_AI/zh/`
-
-### 功能
-
-- 每天发布每周 TOP10 的当日快照和 [AI Infra 端侧推理简报](https://seanliuxq.github.io/TOP5_hot_AI/zh/infra/)。
-- AI Infra 搜索 GitHub 近 30 天创建或近 14 天有推送的推理项目，覆盖端侧运行时、SSD / MoE 卸载、量化、硬件加速和推理服务。通过 GitHub 仓库 ID 长期关注 Strata、inferssd 和 colibri。将命中的合格项目全部收录，并为含关注名单在内的最多 15 个项目查询 Release。
-- 支持真实 GitHub API 采集，也支持内置示例数据。
-- 保存仓库快照、周榜和采集运行日志。
-- 提供最新榜单、历史周榜、项目详情、项目对比、评分方法和采集运行页面。
-- 支持英文和中文界面，默认英文。
-- 提供 `/api/v1` JSON API。
-- 导出 Markdown、JSON、CSV 周报。
-- 支持导出静态站点并部署到 GitHub Pages。
-
-### 本地启动
+## 快速开始
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 pip install -e ".[dev]"
 copy .env.example .env
-python scripts/collect_weekly.py --mock
+
+# 1. 本地离线 Mock 全流程演练（更新 README、生成日报归档与 RSS）
+python scripts/run_radar.py --mock --update-readme
+
+# 2. 启动 FastAPI 接口与 Web 服务
 uvicorn app.main:app --reload
 ```
 
-打开：
+### 低成本 LLM API 与邮件日报配置
 
-- Web UI: `http://127.0.0.1:8000`
-- 中文界面: `http://127.0.0.1:8000/zh/`
-- API docs: `http://127.0.0.1:8000/docs`
-- Health check: `http://127.0.0.1:8000/healthz`
-
-### 使用真实 GitHub 数据
-
-在 `.env` 中设置：
+在 `.env`（或 GitHub Repository Secrets）中配置：
 
 ```env
-GITHUB_TOKEN=your_github_token
-USE_MOCK_WHEN_NO_TOKEN=false
+# 廉价 OpenAI-Compatible API（如 DeepSeek / 硅基流动 / 通义千问；留空则纯规则零成本运行）
+LLM_BASE_URL=https://api.deepseek.com/v1
+LLM_API_KEY=your_api_key
+LLM_FAST_MODEL=deepseek-chat
+LLM_STRONG_MODEL=deepseek-chat
+LLM_DAILY_BUDGET_USD=0.50
+
+# 邮件日报推送（QQ/163 邮箱使用 465 + SSL + 授权码；Gmail 使用 587 + TLS + App Password）
+SMTP_HOST=smtp.qq.com
+SMTP_PORT=465
+SMTP_USE_SSL=true
+SMTP_USE_TLS=false
+SMTP_USER=your_email@qq.com
+SMTP_PASSWORD=your_smtp_auth_code
+EMAIL_FROM=your_email@qq.com
+EMAIL_TO=your_email@qq.com
 ```
 
-然后运行：
+运行真实采集并推送邮件日报：
 
 ```bash
-python scripts/collect_weekly.py --limit 120
+python scripts/run_radar.py --update-readme --notify
 ```
 
-GitHub token 只需要读取公开仓库数据的权限。首次真实采集没有完整趋势基线，连续运行两周或更久后，增长指标会更稳定。
+### API & RSS 端点
 
-### 静态构建和 GitHub Pages
+- `GET /api/v1/radar/latest` — 当日 AI Infra 增量嗅探快报（JSON）
+- `GET /api/v1/radar/rolling-top5` — 近 7 日三大板块滚动 TOP 5（JSON）
+- `GET /api/v1/radar/feed.xml` — 全量 RSS 2.0 订阅源
+- 静态 RSS 文件：`public-data/rss/feed.xml`、`feed-kv-moe.xml`、`feed-runtime-kernel.xml`、`feed-acceleration.xml`
 
-本地生成静态站点：
+### 社区协同与 T+30 复盘
 
-```bash
-python scripts/build_static_site.py --output site
-python -m http.server 8080 -d site
-```
-
-GitHub Actions 每天 **北京时间 09:17**（UTC 01:17）触发采集和部署，实际开始时间取决于 GitHub 队列。站点代码推送到 `main` 也会触发更新。手动选择 `mock` 可下载预览附件。本地运行 `python scripts/build_static_site.py --mock` 使用临时数据库和归档。配置 `GITHUB_TOKEN` 后加 `--collect` 会采集真实数据。
-
-每个新 runner 会先从 `collection-state/` 的周检查点和 `public-data/` 的历史导出恢复 SQLite，再计算排名。检查点保存候选仓库快照、排名、采集记录和计算七天增长的每日计数。榜单与 AI Infra 按 UTC 采集日分别留档，同日重跑刷新该期和该周汇总。旧周榜沿用周一起始日及原始生成时间，可恢复当时已导出的 TOP10 和指标。
-
-
-### API 示例
-
-```bash
-curl http://127.0.0.1:8000/api/v1/infra/latest
-curl http://127.0.0.1:8000/api/v1/editions
-curl http://127.0.0.1:8000/api/v1/rankings/latest
-curl http://127.0.0.1:8000/api/v1/rankings/weeks
-curl http://127.0.0.1:8000/api/v1/repos/vllm-project/vllm
-```
-
-### 评分口径
-
-`hot_score` 满分 100：
-
-```text
-0.35 attention_score
-+ 0.25 activity_score
-+ 0.15 community_score
-+ 0.10 freshness_score
-+ 0.10 health_score
-+ 0.05 maturity_confidence
-```
-
-### 项目结构
-
-```text
-app/
-  api/        JSON API
-  core/       配置、日期和 JSON 工具
-  db/         SQLAlchemy 模型和 session
-  infra/      每日推理项目发现与版本跟踪
-  github/     GitHub client、候选发现、过滤和采集
-  ranking/    评分、榜单和报告
-  web/        Jinja2 页面和静态资源
-scripts/      采集、回填和静态构建脚本
-tests/        单元测试
-```
+- 提交早期黑马：使用 Issue 模板 `[radar-submit]`，自动进入下一轮高优抓取队列。
+- 一键纠偏误报：为 Issue 添加 `false-positive` 标签，自动写入永久黑名单并重渲染榜单。
+- 月度黑马复盘：`python scripts/retrospective_t30.py` 自动追踪 30 天前捕获项目的 Star 增长倍数与上游 PR 合并率。

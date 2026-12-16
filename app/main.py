@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.api.routes_admin import router as admin_router
 from app.api.routes_editions import router as editions_router
+from app.api.routes_radar import router as radar_router
 from app.api.routes_rankings import router as rankings_router
 from app.api.routes_repos import router as repos_router
 from app.core.config import get_settings
@@ -49,6 +50,7 @@ def create_app(archive_dir: Path | None = None, restore_on_startup: bool = True)
         return Response(status_code=204)
 
     app.include_router(editions_router)
+    app.include_router(radar_router)
     app.include_router(rankings_router)
     app.include_router(repos_router)
     app.include_router(admin_router)

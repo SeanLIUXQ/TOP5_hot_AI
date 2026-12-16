@@ -1,0 +1,47 @@
+name: Community Radar Triage
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'radar-submit') || contains(github.event.issue.labels.*.name, 'false-positive')
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Process radar-submit
+        if: contains(github.event.issue.labels.*.name, 'radar-submit')
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python scripts/community_triage.py --action submit --title "$ISSUE_TITLE" --body "$ISSUE_BODY" --issue-number "$ISSUE_NUMBER" --author "$ISSUE_AUTHOR"
+      - name: Process false-positive
+        if: contains(github.event.issue.labels.*.name, 'false-positive')
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python scripts/community_triage.py --action false-positive --title "$ISSUE_TITLE" --body "$ISSUE_BODY" --issue-number "$ISSUE_NUMBER" --author "$ISSUE_AUTHOR"
+      - name: Commit state & README update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md data/radar_state.db
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(triage): process community radar issue #${{ github.event.issue.number }}"
+            git push
+          fi

@@ -1,0 +1,19 @@
+name: 提报 AI Infra 早期黑马
+description: 提交 GitHub 仓库、arXiv 论文、上游 RFC/PR 或社区实测链接，纳入下一轮高优嗅探队列
+title: "[radar-submit] "
+labels: ["radar-submit"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 项目 / 论文 / RFC 链接
+      placeholder: https://github.com/owner/repo 或 https://arxiv.org/abs/xxxx.xxxxx
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 推荐理由（硬件平台 / 吞吐或显存亮点 / 实测上下文）
+      placeholder: 简述其底层算子、KV/MoE 调度或量化加速亮点
+    validations:
+      required: false

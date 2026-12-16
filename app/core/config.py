@@ -6,13 +6,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "TOP5 Hot AI Project"
+    app_name: str = "TOP5 Hot AI — AI Infra Early-Signal Radar"
     env: str = "development"
     database_url: str = "sqlite:///./data/radar.db"
+    radar_db_path: Path = Path("data/radar_state.db")
     archive_dir: Path = Path("public-data")
+    radar_archive_dir: Path = Path("archives")
     state_dir: Path = Path("collection-state")
     github_token: str | None = None
     github_rest_endpoint: str = "https://api.github.com"
+    gitee_token: str | None = None
+    reddit_client_id: str | None = None
+    reddit_client_secret: str | None = None
+    reddit_user_agent: str = "top5-hot-ai-infra-radar/1.1"
     admin_token: str | None = "change-me"
     score_version: str = "v1.0.0"
     candidate_limit: int = Field(default=120, ge=10, le=1000)
@@ -27,6 +33,41 @@ class Settings(BaseSettings):
     report_output_dir: str = "output/reports"
     public_base_url: str = "http://127.0.0.1:8000"
     log_level: str = "INFO"
+
+    # Radar thresholds & cost guardrails (PRD v1.1)
+    radar_code_threshold: float = Field(default=65.0, ge=0.0, le=100.0)
+    radar_paper_threshold: float = Field(default=72.0, ge=0.0, le=100.0)
+    radar_stage1_threshold: float = Field(default=50.0, ge=0.0, le=100.0)
+    radar_stage2_daily_cap: int = Field(default=15, ge=1, le=50)
+    radar_upgrade_delta: float = Field(default=10.0, ge=1.0, le=50.0)
+
+    # OpenAI-Compatible LLM settings (defaults tuned for low-cost APIs such as DeepSeek / Qwen / SiliconFlow)
+    llm_base_url: str = "https://api.deepseek.com/v1"
+    llm_api_key: str | None = None
+    llm_fast_model: str = "deepseek-chat"
+    llm_strong_model: str = "deepseek-chat"
+    llm_daily_budget_usd: float = Field(default=0.50, ge=0.0, le=50.0)
+    llm_fast_input_cost_per_1m: float = Field(default=0.14, ge=0.0)
+    llm_fast_output_cost_per_1m: float = Field(default=0.28, ge=0.0)
+    llm_strong_input_cost_per_1m: float = Field(default=0.27, ge=0.0)
+    llm_strong_output_cost_per_1m: float = Field(default=1.10, ge=0.0)
+    llm_timeout_seconds: float = Field(default=45.0, ge=5.0)
+
+    # SMTP Email daily digest delivery
+    smtp_host: str | None = None
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_user: str | None = None
+    smtp_password: str | None = None
+    smtp_use_tls: bool = True
+    smtp_use_ssl: bool = False
+    email_from: str | None = None
+    email_to: str | None = None  # Comma-separated list of recipient emails
+
+    # Webhook delivery (Feishu / Telegram / Discord)
+    feishu_webhook_url: str | None = None
+    telegram_bot_token: str | None = None
+    telegram_chat_id: str | None = None
+    discord_webhook_url: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
