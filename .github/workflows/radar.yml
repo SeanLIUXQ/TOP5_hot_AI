@@ -4,6 +4,12 @@ on:
   schedule:
     # 09:00 Asia/Shanghai daily
     - cron: "0 1 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "app/radar/**"
+      - "scripts/run_radar.py"
+      - ".github/workflows/radar.yml"
   workflow_dispatch:
     inputs:
       mock:

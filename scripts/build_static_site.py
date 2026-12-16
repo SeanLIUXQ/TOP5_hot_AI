@@ -153,6 +153,11 @@ def build_site(output: Path, archive_dir: Path, sessions=SessionLocal) -> None:
     with TemporaryDirectory(dir=output.parent) as staging, TestClient(app) as client:
         root = Path(staging) / "site"
         shutil.copytree("app/web/static", root / "static")
+        rss_src = archive_dir / "rss"
+        if rss_src.is_dir():
+            shutil.copytree(rss_src, root / "rss")
+            if (rss_src / "feed.xml").is_file():
+                shutil.copy2(rss_src / "feed.xml", root / "feed.xml")
         (root / ".nojekyll").touch()
         pages = write_data_files(client, archive, root / "data")
         pages.update({"", "weeks", "compare", "methodology", "runs", "infra"})
