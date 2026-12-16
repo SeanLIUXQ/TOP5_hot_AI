@@ -21,6 +21,7 @@ from app.radar.render import (
     render_item_card,
     update_readme_rolling_top5,
     write_daily_archive,
+    write_radar_static_site,
     write_rss_feeds,
 )
 from app.radar.schema import (
@@ -263,6 +264,15 @@ def test_end_to_end_pipeline_upgrade_quiet_day_readme_rss_and_email(tmp_path: Pa
 
         html_body = render_daily_email_html(edition, rolling)
         assert "ZeroKV-NVMe-Engine" in html_body
+
+        site_dir = tmp_path / "site"
+        index_html = write_radar_static_site(
+            site_dir, edition, rolling, base_url="https://seanliuxq.github.io/TOP5_hot_AI"
+        )
+        assert index_html.exists()
+        assert (site_dir / "feed.xml").exists()
+        assert (site_dir / "data" / "rolling-top5.json").exists()
+        assert "ZeroKV-NVMe-Engine" in index_html.read_text(encoding="utf-8")
 
         # Verify SMTP email dispatch (mocked smtplib.SMTP)
         with patch("app.radar.notify.smtplib.SMTP") as mock_smtp:

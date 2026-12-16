@@ -2,6 +2,10 @@
 
 专注底层推理系统、算子编译栈与硬件适配的 **AI Infra 早期技术情报雷达**（AI Infra Early-Signal Intelligence Radar）。在推理架构与算子黑马破圈前完成早期捕获，坚持 **「宁缺毋滥」** 与 **「双层漏斗（每日增量快报 + 近 7 日三大板块滚动 TOP 5）」** 机制。
 
+- **在线看板（GitHub Pages）**：https://seanliuxq.github.io/TOP5_hot_AI/
+- **RSS 订阅源**：https://seanliuxq.github.io/TOP5_hot_AI/feed.xml
+- **JSON 数据**：https://seanliuxq.github.io/TOP5_hot_AI/data/rolling-top5.json
+
 <!-- RADAR:TOP5:START -->
 ## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-16）
 

@@ -1,16 +1,6 @@
-name: Deploy GitHub Pages
+name: Legacy Pages Archive (Manual Only)
 
 on:
-  schedule:
-    # 09:17 Asia/Shanghai every day. GitHub may queue scheduled runs.
-    - cron: "17 1 * * *"
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - "scripts/**"
-      - "pyproject.toml"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
     inputs:
       mock:
