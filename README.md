@@ -7,13 +7,24 @@
 - **JSON 数据**：https://seanliuxq.github.io/TOP5_hot_AI/data/rolling-top5.json
 
 <!-- RADAR:TOP5:START -->
-## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-16）
+## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-17）
 
 > 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
 
 ### 板块一：KV Cache 相关技术与 MoE 专家调度优化
 
-#### #1 [sglang] [Feat] [AMD] Inkling2: opt-in static expert placement on ROCm
+#### #1 [llama.cpp] cuda + llama : zero-copy host-mapped sparse main KV offloading
+
+> **[[llama.cpp] cuda + llama : zero-copy host-mapped sparse main KV offloading](https://github.com/ggml-org/llama.cpp)** | 潜力分：**82.5** | 状态：`开源原型` | 协议：`Apache-2.0`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / KV Cache 压缩与异构卸载  
+> * **适配硬件**：`消费级端侧 / CPU / Metal / Vulkan` `摩尔线程 MUSA` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：## Overview
+
+This PR adds `--kv-offload-sparse` (`llama_context_params::kv_offload_sparse`) and `-cti` / `--cache-type-idx` (`llama_context_params::type_idx`) to keep sparse-attention indexer keys and recurrent/DeltaNet state on GPU VRAM wh  
+> * **实测指标**（`llama_context_params::kv_offload_sparse`) and `-cti` / `--cache-type-idx` (`llama_context_params::type_idx`) to keep spa` 对比 `未披露 / 待实测` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
+> * **早期信号**：ggml-org/llama.cpp PR / 系统软件团队 (ggml-org)（7日增速：+80 (当前 139477 Stars / 27314 Forks, Fork 率 19.6%)）；关联 [上游 RFC/PR](https://github.com/ggml-org/llama.cpp/pull/33774)。
+
+#### #2 [sglang] [Feat] [AMD] Inkling2: opt-in static expert placement on ROCm
 
 > **[[sglang] [Feat] [AMD] Inkling2: opt-in static expert placement on ROCm](https://github.com/sgl-project/sglang)** | 潜力分：**75.0** | 状态：`开源原型` | 协议：`Apache-2.0`  
 > * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / MoE 专家调度优化  
@@ -23,6 +34,15 @@
 Wire SGLang's static expert placement (`--init-expert-location`) into Inkling2's ROCm expert path, including replicas. Expert weights are loaded into static physical slots; routing and top-k tie-breaking stay in logical-ID order  
 > * **实测指标**（`未披露 / 待实测` 对比 `0.97 baseline. -` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
 > * **早期信号**：sgl-project/sglang PR / 系统软件团队 (sgl-project)（7日增速：+80 (当前 39892 Stars / 11612 Forks, Fork 率 29.1%)）；关联 [上游 RFC/PR](https://github.com/sgl-project/sglang/pull/54504)。
+
+#### #3 PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving
+
+> **[PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving](https://arxiv.org/abs/2612.26609)** | 潜力分：**72.4** | 状态：`论文早期` | 协议：`仅论文无代码`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / MoE 专家调度优化  
+> * **适配硬件**：`通用 CUDA` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：Under long-context multi-turn agentic workloads, static Mixture-of-Experts (MoE) weights compete with persistent Key-Value (KV) caches for high-bandwidth memory (HBM), making effective KV capacity, rather than FLOPs, the primary throughput   
+> * **实测指标**（`未披露 / 待实测` 对比 `by 1.73x on AgentX` | **可信度：论文/作者自报**）：吞吐/延迟 `TTFT；TPOT)`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
+> * **早期信号**：arXiv cs.DC（7日增速：未披露 / 待实测）。
 
 ### 板块二：开源推理框架与底层算子栈
 
