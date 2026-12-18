@@ -1,0 +1,54 @@
+{
+  "edition_date": "2026-12-18",
+  "generated_at": "2026-12-18T06:04:09Z",
+  "is_quiet_day": true,
+  "items": [],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "https://github.com/atomicbot-ai/atomic-engine",
+      "project_name": "atomic-engine",
+      "signal_score": 52.0,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "活跃 Fork (ggml-org/llama.cpp)"
+      ],
+      "primary_url": "https://github.com/atomicbot-ai/atomic-engine",
+      "summary": "Local inference engine for large MoE models on the PC you already own. Runs Qwen 4 35B on an 8 GB GPU with 16 GB RAM. On 8 to 12 GB cards it generates up to 3x faster than llama.cpp. Serves an OpenAI ",
+      "reason": "得分 52.0 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.28884",
+      "project_name": "SieveTok: Stateless, Exact GPU Tokenization for Batch and Online Workloads",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.28884",
+      "summary": "Tokenization maps UTF-8 text to the token IDs consumed by LLM systems, from corpus pipelines to prefix-aware routers, token-indexed KV caches, and long-context prefill. Because routers and KV caches h",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.28716",
+      "project_name": "TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.28716",
+      "summary": "Offloading cold experts of Mixture-of-Experts (MoE) models to the CPU avoids PCIe transfers under tight VRAM budgets, yet standard CPU kernels differ subtly from GPU Tensor Core math, altering greedy ",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (34)",
+    "huggingface": "ok (16)",
+    "github_signals": "ok (7)",
+    "community": "ok (2)",
+    "vendors": "ok (52)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 92
+}
