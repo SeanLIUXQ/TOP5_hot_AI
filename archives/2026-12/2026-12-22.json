@@ -1,0 +1,78 @@
+{
+  "edition_date": "2026-12-22",
+  "generated_at": "2026-12-22T07:12:46Z",
+  "is_quiet_day": true,
+  "items": [],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "arxiv:2612.33574",
+      "project_name": "MxGemmini: Hardware-Software Co-design of Fused Multi-Format Microscaling for Mixed-Precision LLMs",
+      "signal_score": 55.1,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.AR"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.33574",
+      "summary": "Microscaling floating-point (MXFP) quantization enables efficient LLM inference, but it remains challenging to (1) support multiple formats efficiently in hardware, and (2) evaluate their system-level",
+      "reason": "得分 55.1 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "https://github.com/atomicbot-ai/atomic-engine",
+      "project_name": "atomic-engine",
+      "signal_score": 52.0,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "活跃 Fork (ggml-org/llama.cpp)"
+      ],
+      "primary_url": "https://github.com/atomicbot-ai/atomic-engine",
+      "summary": "Local inference engine for large MoE models on the PC you already own. Runs Qwen 4 35B on an 8 GB GPU with 16 GB RAM. On 8 to 12 GB cards it generates up to 3x faster than llama.cpp. Serves an OpenAI ",
+      "reason": "得分 52.0 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.33869",
+      "project_name": "Urgency: Slack-Based Request Scheduling for LLM Serving with Heterogeneous Latency SLOs",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.33869",
+      "summary": "LLM systems support services with heterogeneous service-level objectives (SLOs) for either or both time-to-first-token (TTFT) and end-to-end latency (E2E). For examples, document summarization often r",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.33266",
+      "project_name": "SSP: Self-Speculative Prefill",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.33266",
+      "summary": "Long-context inference with short outputs, common in document question answering, retrieval, and code completion, is often dominated by prefill. Existing key-value (KV) construction methods accelerate",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.32492",
+      "project_name": "Verti-Channel HBM for Thermal and Datapath Locality in 3D Memory-on-Processor Stack",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.AR"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.32492",
+      "summary": "High bandwidth memory (HBM) stacked above the compute die shortens signaling distance, but it creates a severe thermal challenge for memory-on-processor stacks. Conventional channel layouts also retai",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (37)",
+    "huggingface": "ok (15)",
+    "github_signals": "ok (11)",
+    "community": "ok (2)",
+    "vendors": "ok (52)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 95
+}

@@ -7,7 +7,7 @@
 - **JSON 数据**：https://seanliuxq.github.io/TOP5_hot_AI/data/rolling-top5.json
 
 <!-- RADAR:TOP5:START -->
-## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-21）
+## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-22）
 
 > 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
 
