@@ -1,0 +1,142 @@
+{
+  "edition_date": "2026-12-25",
+  "generated_at": "2026-12-25T07:15:25Z",
+  "is_quiet_day": false,
+  "items": [
+    {
+      "id": "radar-20261225-001",
+      "project_name": "eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs",
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "license": "仅论文无代码",
+      "urls": {
+        "repo": null,
+        "paper": "https://arxiv.org/abs/2612.40642",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块三：模型加速方法",
+        "secondary": "甜点级量化"
+      },
+      "target_hardware": [
+        "骁龙 Hexagon NPU"
+      ],
+      "acceleration_tier": "甜点级",
+      "core_architecture": "Deploying large language models on smartphones and automotive NPUs is bounded by memory capacity and decoding bandwidth, yet existing Qualcomm toolchains remain rigid toward emerging architectures and external quantized formats. We present ",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "未披露 / 待实测",
+        "baseline": "未披露 / 待实测",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "arXiv cs.AR"
+        ],
+        "signal_score": 79.2,
+        "star_velocity_7d": "未披露 / 待实测",
+        "captured_at": "2026-12-25T07:15:25Z",
+        "update_reason": "首次入库"
+      }
+    }
+  ],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "arxiv:2612.40897",
+      "project_name": "How Many Bits Does Intelligence Need? A Three-Term First-Principles Law Connecting Bit-Plane Arithmetic, Fisher Water-Fi",
+      "signal_score": 68.9,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.40897",
+      "summary": "Low-bit LLM quantization faces two confounded obstacles: non-associative floating-point accumulation drifts across batch sizes, parallel splits, and hardware, while aggregate accuracy masks 5%--15% pe",
+      "reason": "得分 68.9 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.40521",
+      "project_name": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "signal_score": 68.9,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.40521",
+      "summary": "Draft-tree speculative decoding boosts token acceptance over linear chains, yet rarely speeds up modern hybrid-attention LLMs running inside static accelerator graphs. Uniform tree expansion crosses m",
+      "reason": "得分 68.9 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.41052",
+      "project_name": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online",
+      "signal_score": 65.5,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.41052",
+      "summary": "GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hallucinate reward. QP filters stall under divi",
+      "reason": "得分 65.5 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "https://github.com/ggml-org/llama.cpp",
+      "project_name": "[llama.cpp] llama_moe_cache: add disk-backed host cache",
+      "signal_score": 59.0,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "ggml-org/llama.cpp PR",
+        "系统软件团队 (ggml-org)"
+      ],
+      "primary_url": "https://github.com/ggml-org/llama.cpp",
+      "summary": "## Overview\n\nThis is an implementation of the generic cache hierarchy suggested by @am17an [there](https://github.com/ggml-org/llama.cpp/pull/23440#issuecomment-6877617490).\n\nIt adds a host RAM tier f",
+      "reason": "得分 59.0 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.40458",
+      "project_name": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.40458",
+      "summary": "We present Rivus, a distributed KV caching framework that serves remote CPU KV cache at near-GPU speed. Rivus achieves this through a sophisticated data plane with three key capabilities: (1) eliminat",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.39579",
+      "project_name": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.39579",
+      "summary": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from an SSD can be slower than recomputation. A prefetch timeout lets SGLa",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.39343",
+      "project_name": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.39343",
+      "summary": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read ",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (35)",
+    "huggingface": "ok (16)",
+    "github_signals": "ok (7)",
+    "community": "ok (2)",
+    "vendors": "ok (58)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 99
+}
