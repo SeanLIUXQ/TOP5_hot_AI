@@ -1,0 +1,104 @@
+{
+  "edition_date": "2026-12-26",
+  "generated_at": "2026-12-26T06:53:23Z",
+  "is_quiet_day": true,
+  "items": [],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "arxiv:2612.40897",
+      "project_name": "How Many Bits Does Intelligence Need? A Three-Term First-Principles Law Connecting Bit-Plane Arithmetic, Fisher Water-Fi",
+      "signal_score": 68.9,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.40897",
+      "summary": "Low-bit LLM quantization faces two confounded obstacles: non-associative floating-point accumulation drifts across batch sizes, parallel splits, and hardware, while aggregate accuracy masks 5%--15% pe",
+      "reason": "得分 68.9 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.40521",
+      "project_name": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "signal_score": 68.9,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.40521",
+      "summary": "Draft-tree speculative decoding boosts token acceptance over linear chains, yet rarely speeds up modern hybrid-attention LLMs running inside static accelerator graphs. Uniform tree expansion crosses m",
+      "reason": "得分 68.9 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.41052",
+      "project_name": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online",
+      "signal_score": 65.5,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG",
+        "HuggingFace Daily Papers"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.41052",
+      "summary": "GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hallucinate reward. QP filters stall under divi",
+      "reason": "得分 65.5 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.40458",
+      "project_name": "Rivus: Out of HBM? Serving Infinite Remote CPU KV Cache at Local GPU Speed",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.40458",
+      "summary": "We present Rivus, a distributed KV caching framework that serves remote CPU KV cache at near-GPU speed. Rivus achieves this through a sophisticated data plane with three key capabilities: (1) eliminat",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.39579",
+      "project_name": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.39579",
+      "summary": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from an SSD can be slower than recomputation. A prefetch timeout lets SGLa",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.39343",
+      "project_name": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.39343",
+      "summary": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read ",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "https://github.com/vllm-project/vllm",
+      "project_name": "[vllm] [Feature] Add per-request auxiliary output collection windows",
+      "signal_score": 50.9,
+      "lifecycle_stage": "上游提案 (RFC/PR)",
+      "sources": [
+        "vllm-project/vllm PR",
+        "vllm-project/vllm RFC"
+      ],
+      "primary_url": "https://github.com/vllm-project/vllm",
+      "summary": "### Motivation\n\nAdd per-request auxiliary collection windows to the existing object-store path,\nselecting rows before auxiliary LM-head projection, snapshots and D2H.\nThis updates #57736 rather than o",
+      "reason": "得分 50.9 < 阈值 65，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (35)",
+    "huggingface": "ok (15)",
+    "github_signals": "ok (12)",
+    "community": "ok (2)",
+    "vendors": "ok (57)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 94
+}
