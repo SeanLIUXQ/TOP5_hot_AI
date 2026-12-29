@@ -7,7 +7,7 @@
 - **JSON 数据**：https://seanliuxq.github.io/TOP5_hot_AI/data/rolling-top5.json
 
 <!-- RADAR:TOP5:START -->
-## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-28）
+## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-29）
 
 > 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
 
@@ -28,7 +28,16 @@ _近 7 日该板块暂无达到阈值的早期信号。_
 
 ### 板块三：模型加速方法
 
-#### #1 eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs
+#### #1 PinForge-QuasiQuant: GPU-Native DC-Centered Hadamard Lloyd-Max KV-Cache, Live 4K-16K transformers.Cache, and 36/36-Win Vector Compression
+
+> **[PinForge-QuasiQuant: GPU-Native DC-Centered Hadamard Lloyd-Max KV-Cache, Live 4K-16K transformers.Cache, and 36/36-Win Vector Compression](https://arxiv.org/abs/2612.42842)** | 潜力分：**86.2** | 状态：`论文早期` | 协议：`仅论文无代码`  
+> * **所属板块**：模型加速方法 / 无损加速与压缩  
+> * **适配硬件**：`Apple Silicon / MLX` | **加速分级**：`无损`  
+> * **核心原理**：Key-value (KV) caches dominate memory capacity and bandwidth during long-context LLM decoding. On real WikiText-2 prose, we identify an extreme static channel bias in Layer 0 keys of both Qwen/Qwen2.5-1.5B (99.95% DC mean energy vs 53.04% m  
+> * **实测指标**（`未披露 / 待实测` 对比 `53.04` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
+> * **早期信号**：arXiv cs.LG（7日增速：未披露 / 待实测）。
+
+#### #2 eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs
 
 > **[eTorch-QNN: An Open and Extendable Low-Bit LLM Deployment Framework with ExecuTorch and QNN on Qualcomm NPUs](https://arxiv.org/abs/2612.40642)** | 潜力分：**79.2** | 状态：`论文早期` | 协议：`仅论文无代码`  
 > * **所属板块**：模型加速方法 / 甜点级量化  

@@ -1,0 +1,83 @@
+{
+  "edition_date": "2026-12-29",
+  "generated_at": "2026-12-29T07:49:41Z",
+  "is_quiet_day": false,
+  "items": [
+    {
+      "id": "radar-20261229-001",
+      "project_name": "PinForge-QuasiQuant: GPU-Native DC-Centered Hadamard Lloyd-Max KV-Cache, Live 4K-16K transformers.Cache, and 36/36-Win Vector Compression",
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "license": "仅论文无代码",
+      "urls": {
+        "repo": null,
+        "paper": "https://arxiv.org/abs/2612.42842",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块三：模型加速方法",
+        "secondary": "无损加速与压缩"
+      },
+      "target_hardware": [
+        "Apple Silicon / MLX"
+      ],
+      "acceleration_tier": "无损",
+      "core_architecture": "Key-value (KV) caches dominate memory capacity and bandwidth during long-context LLM decoding. On real WikiText-2 prose, we identify an extreme static channel bias in Layer 0 keys of both Qwen/Qwen2.5-1.5B (99.95% DC mean energy vs 53.04% m",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "未披露 / 待实测",
+        "baseline": "53.04",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "arXiv cs.LG"
+        ],
+        "signal_score": 86.2,
+        "star_velocity_7d": "未披露 / 待实测",
+        "captured_at": "2026-12-29T07:49:41Z",
+        "update_reason": "首次入库"
+      }
+    }
+  ],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "https://github.com/ggml-org/llama.cpp",
+      "project_name": "[llama.cpp] Eval bug: CUDA: Xid 13 / illegal memory access in launch_fattn<128, 1, 8, __half2, __half2> (f16/f16 KV) on ",
+      "signal_score": 62.5,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "ggml-org/llama.cpp RFC",
+        "ggml-org/llama.cpp PR",
+        "系统软件团队 (ggml-org)"
+      ],
+      "primary_url": "https://github.com/ggml-org/llama.cpp",
+      "summary": "### Name and Version\n\nllama-server\nversion: 1.2.0-dev (build 13729, commit a7309679f)\nbuilt with GNU 13.3.0 for Linux x86_64\n(Also reproduced on b13549, commit 3b72f5d93; official Ubuntu CUDA 13.5 x64",
+      "reason": "得分 62.5 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.43473",
+      "project_name": "Shallow-Recompute, Deep-Offload: The Telescoping Value Law and Contiguous Split Architecture for Multi-Tier LLM Prefix C",
+      "signal_score": 58.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.43473",
+      "summary": "Multi-tier KV-cache hierarchies (HBM, DRAM/RDMA, NVMe SSDs) extend prefix reuse across multi-turn LLM workloads, yet uniform offloading baselines (Blind-PC+PC) treat shallow and deep blocks identicall",
+      "reason": "得分 58.7 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (35)",
+    "huggingface": "ok (17)",
+    "github_signals": "ok (6)",
+    "community": "ok (2)",
+    "vendors": "ok (54)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 92
+}
