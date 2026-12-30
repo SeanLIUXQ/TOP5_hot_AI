@@ -1,0 +1,44 @@
+{
+  "edition_date": "2026-12-30",
+  "generated_at": "2026-12-30T07:30:23Z",
+  "is_quiet_day": true,
+  "items": [],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "https://github.com/ggml-org/llama.cpp",
+      "project_name": "[llama.cpp] CUDA: use aligned 32-bit loads for MXFP4 in MMVQ and MMQ",
+      "signal_score": 59.0,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "ggml-org/llama.cpp PR",
+        "系统软件团队 (ggml-org)"
+      ],
+      "primary_url": "https://github.com/ggml-org/llama.cpp",
+      "summary": "## Overview\n\n`block_mxfp4` is 17 bytes (`uint8_t e; uint8_t qs[16]`), so consecutive blocks are not 4-byte aligned. Previously:\n- `vec_dot_mxfp4_q8_1` (`vdr = 2` in `mmvq-config-*.cuh`) used `get_int_",
+      "reason": "得分 59.0 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "https://github.com/vllm-project/vllm",
+      "project_name": "[vllm] [Spec Decode] Let EAGLE-3 Llama drafts opt in to multimodal embeddings",
+      "signal_score": 52.0,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "vllm-project/vllm PR",
+        "系统软件团队 (vllm-project)"
+      ],
+      "primary_url": "https://github.com/vllm-project/vllm",
+      "summary": "## Summary\n\nFixes #76211.\n\n`Eagle3LlamaForCausalLM` previously ignored `multimodal_embeddings` in `embed_input_ids()` and did not expose `supports_multimodal_embeddings`, so multimodal targets (such a",
+      "reason": "得分 52.0 < 阈值 65，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "failed: HTTPStatusError",
+    "huggingface": "ok (19)",
+    "github_signals": "ok (10)",
+    "community": "ok (0)",
+    "vendors": "ok (53)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 63
+}
