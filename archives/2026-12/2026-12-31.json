@@ -1,0 +1,82 @@
+{
+  "edition_date": "2026-12-31",
+  "generated_at": "2026-12-31T07:35:02Z",
+  "is_quiet_day": false,
+  "items": [
+    {
+      "id": "radar-20261231-001",
+      "project_name": "Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets",
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "license": "仅论文无代码",
+      "urls": {
+        "repo": null,
+        "paper": "https://arxiv.org/abs/2612.47674",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块二：开源推理框架与底层算子栈",
+        "secondary": "存储相关推理框架"
+      },
+      "target_hardware": [
+        "NVIDIA GB10"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "Single-node unified-memory workstations such as NVIDIA DGX Spark (121 GiB) remove the PCIe wall between CPU and GPU, making it practical to co-locate an open-weights LLM with dozens or hundreds of stateful AI agent sandboxes. Yet stock engi",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "未披露 / 待实测",
+        "baseline": "未披露 / 待实测",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "arXiv cs.DC"
+        ],
+        "signal_score": 79.2,
+        "star_velocity_7d": "未披露 / 待实测",
+        "captured_at": "2026-12-31T07:35:02Z",
+        "update_reason": "首次入库"
+      }
+    }
+  ],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "https://github.com/ggml-org/llama.cpp",
+      "project_name": "[llama.cpp] Eval bug: CUDA: Xid 13 / illegal memory access in launch_fattn<128, 1, 8, __half2, __half2> (f16/f16 KV) on ",
+      "signal_score": 62.5,
+      "lifecycle_stage": "开源原型 (Prototype)",
+      "sources": [
+        "ggml-org/llama.cpp RFC",
+        "系统软件团队 (ggml-org)"
+      ],
+      "primary_url": "https://github.com/ggml-org/llama.cpp",
+      "summary": "### Name and Version\n\nllama-server\nversion: 1.2.0-dev (build 13729, commit a7309679f)\nbuilt with GNU 13.3.0 for Linux x86_64\n(Also reproduced on b13549, commit 3b72f5d93; official Ubuntu CUDA 13.5 x64",
+      "reason": "得分 62.5 < 阈值 65，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.47041",
+      "project_name": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+      "signal_score": 58.8,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.NE"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.47041",
+      "summary": "Mistral 5 Nano is a 95.2B-parameter language model that needs 58 GB in native 4-bit precision--nearly twice the 32 GB memory of a consumer RTX 5090. Spilling weights to system RAM collapses speed to 3",
+      "reason": "得分 58.8 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (34)",
+    "huggingface": "ok (15)",
+    "github_signals": "ok (10)",
+    "community": "ok (2)",
+    "vendors": "ok (50)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 93
+}

@@ -7,7 +7,7 @@
 - **JSON 数据**：https://seanliuxq.github.io/TOP5_hot_AI/data/rolling-top5.json
 
 <!-- RADAR:TOP5:START -->
-## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-30）
+## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-31）
 
 > 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
 
@@ -24,7 +24,14 @@
 
 ### 板块二：开源推理框架与底层算子栈
 
-_近 7 日该板块暂无达到阈值的早期信号。_
+#### #1 Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets
+
+> **[Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets](https://arxiv.org/abs/2612.47674)** | 潜力分：**79.2** | 状态：`论文早期` | 协议：`仅论文无代码`  
+> * **所属板块**：开源推理框架与底层算子栈 / 存储相关推理框架  
+> * **适配硬件**：`NVIDIA GB10` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：Single-node unified-memory workstations such as NVIDIA DGX Spark (121 GiB) remove the PCIe wall between CPU and GPU, making it practical to co-locate an open-weights LLM with dozens or hundreds of stateful AI agent sandboxes. Yet stock engi  
+> * **实测指标**（`未披露 / 待实测` 对比 `未披露 / 待实测` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
+> * **早期信号**：arXiv cs.DC（7日增速：未披露 / 待实测）。
 
 ### 板块三：模型加速方法
 
