@@ -7,20 +7,29 @@
 - **JSON 数据**：https://seanliuxq.github.io/TOP5_hot_AI/data/rolling-top5.json
 
 <!-- RADAR:TOP5:START -->
-## 近 7 日三大板块滚动 TOP 5（更新日期：2026-12-31）
+## 近 7 日三大板块滚动 TOP 5（更新日期：2027-01-01）
 
 > 坚持「宁缺毋滥」机制：仅收录通过静态降噪、分模态潜力评分阈值与原文证据校验的早期 AI Infra 信号。
 
 ### 板块一：KV Cache 相关技术与 MoE 专家调度优化
 
-#### #1 KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration
+#### #1 MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs
 
-> **[KVQSA: Lightweight Query-Selective Attention Heads for Zero-Backbone-Training Local Long-Context LLM Acceleration](https://arxiv.org/abs/2612.38596)** | 潜力分：**93.1** | 状态：`论文早期` | 协议：`仅论文无代码`  
-> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / KV Cache 压缩与异构卸载  
-> * **适配硬件**：`昇腾 Ascend` `寒武纪 Cambricon` | **加速分级**：`系统调度优化 (不改变数值精度)`  
-> * **核心原理**：Long-context inference on consumer and workstation GPUs is bottlenecked by KV-cache bandwidth during decoding. Natively trained sparse attention (NSA, MoBA) requires costly pretraining or fine-tuning, while datacenter distillation (D-LSA) t  
-> * **实测指标**（`未披露 / 待实测` 对比 `未披露 / 待实测` | **可信度：论文/作者自报**）：吞吐/延迟 `47.71 tok/s`，显存/内存 `未披露 / 待实测`；精度变化 `未披露 / 待实测`。  
-> * **早期信号**：arXiv cs.CL（7日增速：未披露 / 待实测）。
+> **[MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs](https://arxiv.org/abs/2612.50342)** | 潜力分：**86.2** | 状态：`论文早期` | 协议：`仅论文无代码`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / MoE 专家调度优化  
+> * **适配硬件**：`通用 CUDA` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over   
+> * **实测指标**（`未披露 / 待实测` 对比 `未披露 / 待实测` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `lossless`。  
+> * **早期信号**：arXiv cs.LG（7日增速：未披露 / 待实测）。
+
+#### #2 Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving
+
+> **[Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving](https://arxiv.org/abs/2612.50314)** | 潜力分：**79.3** | 状态：`论文早期` | 协议：`仅论文无代码`  
+> * **所属板块**：KV Cache 相关技术与 MoE 专家调度优化 / MoE 专家调度优化  
+> * **适配硬件**：`Apple Silicon / MLX` | **加速分级**：`系统调度优化 (不改变数值精度)`  
+> * **核心原理**：Interactive reasoning and agentic tool chains make single-stream decoding latency as decisive as cluster throughput, yet production deployments still split bare-metal single-stream runtimes from general-purpose serving engines. We close thi  
+> * **实测指标**（`未披露 / 待实测` 对比 `未披露 / 待实测` | **可信度：论文/作者自报**）：吞吐/延迟 `未披露 / 待实测`，显存/内存 `未披露 / 待实测`；精度变化 `lossless`。  
+> * **早期信号**：arXiv cs.DC（7日增速：未披露 / 待实测）。
 
 ### 板块二：开源推理框架与底层算子栈
 

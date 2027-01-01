@@ -1,0 +1,143 @@
+{
+  "edition_date": "2027-01-01",
+  "generated_at": "2027-01-01T07:47:44Z",
+  "is_quiet_day": false,
+  "items": [
+    {
+      "id": "radar-20270101-001",
+      "project_name": "MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs",
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "license": "仅论文无代码",
+      "urls": {
+        "repo": null,
+        "paper": "https://arxiv.org/abs/2612.50342",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块一：KV Cache 相关技术与 MoE 专家调度优化",
+        "secondary": "MoE 专家调度优化"
+      },
+      "target_hardware": [
+        "通用 CUDA"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over ",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "lossless",
+        "baseline": "未披露 / 待实测",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "arXiv cs.LG"
+        ],
+        "signal_score": 86.2,
+        "star_velocity_7d": "未披露 / 待实测",
+        "captured_at": "2027-01-01T07:47:44Z",
+        "update_reason": "首次入库"
+      }
+    },
+    {
+      "id": "radar-20270101-002",
+      "project_name": "Fenjue & Sharinga: Dual-Loop Verifiable Recursive Self-Improvement for Extreme Single-Stream and Multi-Concurrency LLM Serving",
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "license": "仅论文无代码",
+      "urls": {
+        "repo": null,
+        "paper": "https://arxiv.org/abs/2612.50314",
+        "pr_or_rfc": null,
+        "discussion": null
+      },
+      "category": {
+        "primary": "板块一：KV Cache 相关技术与 MoE 专家调度优化",
+        "secondary": "MoE 专家调度优化"
+      },
+      "target_hardware": [
+        "Apple Silicon / MLX"
+      ],
+      "acceleration_tier": "系统调度优化 (不改变数值精度)",
+      "core_architecture": "Interactive reasoning and agentic tool chains make single-stream decoding latency as decisive as cluster throughput, yet production deployments still split bare-metal single-stream runtimes from general-purpose serving engines. We close thi",
+      "metrics": {
+        "test_context": "未披露 / 待实测",
+        "throughput_latency": "未披露 / 待实测",
+        "memory_footprint": "未披露 / 待实测",
+        "precision_delta": "lossless",
+        "baseline": "未披露 / 待实测",
+        "verification_tier": "论文/作者自报"
+      },
+      "early_signal": {
+        "sources": [
+          "arXiv cs.DC"
+        ],
+        "signal_score": 79.3,
+        "star_velocity_7d": "未披露 / 待实测",
+        "captured_at": "2027-01-01T07:47:44Z",
+        "update_reason": "首次入库"
+      }
+    }
+  ],
+  "upgraded_ids": [],
+  "watchlist": [
+    {
+      "entity_key": "arxiv:2612.51096",
+      "project_name": "Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer",
+      "signal_score": 58.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.CL"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.51096",
+      "summary": "Variable-loop transformers spend test-time compute vertically by repeating a recurrent layer block L times per token, rather than horizontally via longer Chain-of-Thought (CoT) traces. One might expec",
+      "reason": "得分 58.7 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.50850",
+      "project_name": "The Gauge of Low-Precision Fast Matrix Multiplication",
+      "signal_score": 55.2,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.50850",
+      "summary": "Fast matrix multiplication can speed up LLM prefill by adding matrix blocks before multiplying, replacing eight block multiplications with seven. Each input row represents a token, so adding a large r",
+      "reason": "得分 55.2 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.50232",
+      "project_name": "Cache Complete Cone Prefill for Local-Attention Decoders",
+      "signal_score": 55.1,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.LG"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.50232",
+      "summary": "Prefill processes a prompt before generation begins and contributes directly to the time to first token. In decoders with local attention, part of this work affects neither the next token nor any late",
+      "reason": "得分 55.1 < 阈值 72，进入观察池"
+    },
+    {
+      "entity_key": "arxiv:2612.50965",
+      "project_name": "Tangra: Adaptive Bidirectional Activation Compression for Attention-FFN Disaggregated MoE Serving",
+      "signal_score": 51.7,
+      "lifecycle_stage": "论文早期 (Paper-Only)",
+      "sources": [
+        "arXiv cs.DC"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.50965",
+      "summary": "Attention-FFN disaggregation (AFD) serves mixture-of-experts (MoE) models by partitioning attention and feed-forward network (FFN) execution onto separate GPU pools. In every MoE layer, activations tr",
+      "reason": "得分 51.7 < 阈值 72，进入观察池"
+    }
+  ],
+  "source_status": {
+    "arxiv": "ok (34)",
+    "huggingface": "ok (14)",
+    "github_signals": "ok (12)",
+    "community": "ok (2)",
+    "vendors": "ok (52)"
+  },
+  "llm_cost_usd": 0.0,
+  "filtered_out_count": 90
+}
